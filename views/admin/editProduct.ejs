@@ -1,0 +1,90 @@
+<div class="container mt-5">
+
+    <h1 class="mb-4">Edit Product</h1>
+
+    <form
+        action="/products/edit/<%= product._id %>"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label>Product Name</label>
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                value="<%= product.name %>"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea
+                name="description"
+                class="form-control"
+                rows="5"
+                required><%= product.description %></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Price</label>
+            <input
+                type="number"
+                name="price"
+                class="form-control"
+                value="<%= product.price %>"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label>Category</label>
+            <input
+                type="text"
+                name="category"
+                class="form-control"
+                value="<%= product.category %>"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label>Stock</label>
+            <input
+                type="number"
+                name="stock"
+                class="form-control"
+                value="<%= product.stock %>"
+                required>
+        </div>
+
+        <div class="mb-3">
+
+            <label>Current Image</label>
+
+            <br>
+
+            <img
+                src="/uploads/<%= product.image %>"
+                width="200"
+                class="img-thumbnail mb-3">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Change Image (Optional)</label>
+
+            <input
+                type="file"
+                name="image"
+                class="form-control"
+                accept="image/*">
+
+        </div>
+
+        <button class="btn btn-primary">
+            Update Product
+        </button>
+
+    </form>
+
+</div>

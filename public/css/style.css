@@ -1,0 +1,19 @@
+body{
+    background:#f8f9fa;
+}
+
+.card{
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.navbar-brand{
+    font-size:24px;
+}
+
+footer{
+    margin-top:80px;
+}

@@ -1,0 +1,85 @@
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">Our Products</h1>
+
+    <div class="row">
+
+        <% if(products.length === 0){ %>
+
+            <div class="col-12">
+                <h3 class="text-center">No Products Found</h3>
+            </div>
+
+        <% } %>
+
+        <% products.forEach(product => { %>
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow h-100">
+
+                    <img
+                        src="/uploads/<%= product.image %>"
+                        class="card-img-top"
+                        style="height:250px;object-fit:cover;"
+                        alt="<%= product.name %>">
+
+                    <div class="card-body">
+
+                        <h4><%= product.name %></h4>
+
+                        <p><%= product.description %></p>
+
+                        <h5 class="text-success">
+                            $<%= product.price %>
+                        </h5>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <%= product.category %>
+                        </p>
+
+                        <p>
+                            <strong>Stock:</strong>
+                            <%= product.stock %>
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <a
+                            href="/products/<%= product._id %>"
+                            class="btn btn-dark w-100 mb-2">
+                            View Details
+                        </a>
+
+                        <a
+                            href="/products/edit/<%= product._id %>"
+                            class="btn btn-warning w-100 mb-2">
+                            ✏️ Edit
+                        </a>
+
+                        <form
+                            action="/products/delete/<%= product._id %>"
+                            method="POST"
+                            onsubmit="return confirm('Delete this product?')">
+
+                            <button
+                                class="btn btn-danger w-100">
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
