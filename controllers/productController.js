@@ -40,7 +40,7 @@ const addProduct = async (req, res) => {
 
         await product.save();
 
-        res.redirect("/products");
+        res.redirect("/admin/products");
     } catch (error) {
         console.log(error);
         res.status(500).send("Server Error");
@@ -162,12 +162,15 @@ const showEditProduct = async (req, res) => {
 
         const product = await Product.findById(req.params.id);
 
+        const categories = await Category.find();
+
         if (!product) {
             return res.status(404).send("Product not found");
         }
 
         res.render("admin/editProduct", {
             product,
+            categories,
         });
 
     } catch (error) {
@@ -201,7 +204,7 @@ const updateProduct = async (req, res) => {
 
         await product.save();
 
-        res.redirect("/products");
+        res.redirect("/admin/products");
 
     } catch (error) {
         console.log(error);
@@ -221,7 +224,7 @@ const deleteProduct = async (req, res) => {
 
         await Product.findByIdAndDelete(req.params.id);
 
-        res.redirect("/products");
+        res.redirect("/admin/products");
 
     } catch (error) {
         console.log(error);

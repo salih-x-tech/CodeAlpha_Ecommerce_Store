@@ -6,7 +6,7 @@
 
             <img
                 src="/uploads/<%= product.image %>"
-                class="img-fluid rounded shadow"
+                class="img-fluid rounded-4 shadow-lg"
                 alt="<%= product.name %>"
                 style="width:100%; height:500px; object-fit:cover;">
 
@@ -14,54 +14,65 @@
 
         <div class="col-md-6">
 
-            <h1 class="fw-bold">
+            <h1 class="fw-bold display-5 mb-2">
                 <%= product.name %>
             </h1>
 
+            <span class="badge bg-primary fs-6 mb-3">
+                <%= product.category.name %>
+            </span>
+
             <hr>
 
-            <h2 class="text-success mb-4">
+            <h2 class="text-success fw-bold display-6 mb-3">
                 $<%= product.price %>
             </h2>
 
-            <p class="fs-5">
+            <div class="mb-3">
 
-                ⭐ <strong><%= averageRating %></strong> / 5
+                <span class="badge bg-warning text-dark fs-6">
 
-                (<%= reviews.length %> Reviews)
+                    ⭐ <%= averageRating %> / 5
 
-            </p>
+                </span>
+
+                <span class="text-muted ms-2">
+
+                    (<%= reviews.length %> Reviews)
+
+                </span>
+
+            </div>
 
             <p class="lead">
                 <%= product.description %>
             </p>
 
             <p>
-                <strong>Category:</strong>
 
-                <%= product.category.name %>
-            </p>
+                <strong>Availability:</strong>
 
-            <p>
-                <strong>Stock:</strong>
+                <% if(product.stock > 0){ %>
 
-                <% if (product.stock > 0) { %>
+                    <span class="badge bg-success ms-2">
 
-                    <span class="text-success">
-                        <%= product.stock %> Available
+                        <%= product.stock %> In Stock
+
                     </span>
 
                 <% } else { %>
 
-                    <span class="text-danger">
+                    <span class="badge bg-danger ms-2">
+
                         Out of Stock
+
                     </span>
 
                 <% } %>
 
             </p>
 
-            <div class="mt-4">
+            <div class="d-flex flex-wrap gap-2 mt-4">
 
                 <a
                     href="/wishlist/add/<%= product._id %>"
@@ -102,11 +113,14 @@
 
     <hr class="my-5">
 
-    <h3>⭐ Write a Review</h3>
+    <h3 class="fw-bold mb-4">
+        ⭐ Write a Review
+    </h3>
 
     <form
         action="/reviews/add/<%= product._id %>"
-        method="POST">
+        method="POST"
+        class="card border-0 shadow rounded-4 p-4">
 
         <div class="mb-3">
 
@@ -160,7 +174,9 @@
 
     <hr class="my-5">
 
-    <h3>Customer Reviews</h3>
+    <h3 class="fw-bold mb-4">
+        Customer Reviews
+    </h3>
 
     <% if (reviews.length === 0) { %>
 
@@ -174,7 +190,7 @@
 
         <% reviews.forEach(review => { %>
 
-            <div class="card mb-3 shadow-sm">
+            <div class="card border-0 shadow rounded-4 mb-3">
 
                 <div class="card-body">
 

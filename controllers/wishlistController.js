@@ -56,7 +56,26 @@ const addWishlist = async (req, res) => {
 
 };
 
+const removeWishlist = async (req, res) => {
+
+    try {
+
+        await Wishlist.findByIdAndDelete(req.params.id);
+
+        res.redirect("/wishlist");
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.status(500).send("Server Error");
+
+    }
+
+};
+
 module.exports = {
     showWishlist,
     addWishlist,
+    removeWishlist,
 };

@@ -26,6 +26,8 @@ const wishlistRoutes = require("./routes/wishlistRoutes");
 
 const reviewRoutes = require("./routes/reviewRoutes");
 
+const adminRoutes = require("./routes/adminRoutes");
+
 const app = express();
 
 // Connect Database
@@ -52,6 +54,15 @@ app.set("view engine", "ejs");
 app.use(expressLayouts);
 app.set("layout", "layouts/main");
 
+
+app.use((req, res, next) => {
+
+    res.locals.session = req.session;
+
+    next();
+
+});
+
 // Routes
 app.use("/", indexRoutes);
 app.use("/auth", authRoutes);
@@ -62,6 +73,7 @@ app.use("/orders", orderRoutes);
 app.use("/profile", profileRoutes);
 app.use("/wishlist", wishlistRoutes);
 app.use("/reviews", reviewRoutes);
+app.use("/admin", adminRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 3000;

@@ -37,13 +37,28 @@
         </div>
 
         <div class="mb-3">
+
             <label>Category</label>
-            <input
-                type="text"
+
+            <select
                 name="category"
-                class="form-control"
-                value="<%= product.category %>"
+                class="form-select"
                 required>
+
+                <% categories.forEach(category => { %>
+
+                    <option
+                        value="<%= category._id %>"
+                        <%= product.category.toString() === category._id.toString() ? "selected" : "" %>>
+
+                        <%= category.name %>
+
+                    </option>
+
+                <% }) %>
+
+            </select>
+
         </div>
 
         <div class="mb-3">

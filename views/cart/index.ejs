@@ -1,149 +1,220 @@
-<div class="container mt-5">
+<div class="container py-5">
 
-    <h1 class="mb-4">
-        My Cart
-    </h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold">
+                🛒 Shopping Cart
+            </h1>
+
+            <p class="text-muted">
+                Review your selected items before checkout.
+            </p>
+
+        </div>
+
+        <a
+            href="/products"
+            class="btn btn-outline-primary">
+
+            ← Continue Shopping
+
+        </a>
+
+    </div>
 
     <% if(cartItems.length === 0){ %>
 
-        <div class="alert alert-warning">
+        <div class="card border-0 shadow rounded-4 text-center p-5">
 
-            Your cart is empty.
+            <h2>🛒</h2>
+
+            <h3 class="mt-3">
+                Your cart is empty
+            </h3>
+
+            <p class="text-muted">
+
+                Browse products and start shopping.
+
+            </p>
+
+            <a
+                href="/products"
+                class="btn btn-primary mt-3">
+
+                Shop Now
+
+            </a>
 
         </div>
 
     <% } else { %>
 
-        <table class="table table-bordered align-middle">
+        <div class="card border-0 shadow rounded-4">
 
-            <thead class="table-dark">
+            <div class="table-responsive">
 
-                <tr>
+                <table class="table align-middle mb-0">
 
-                    <th>Image</th>
+                    <thead class="table-dark">
 
-                    <th>Product</th>
+                        <tr>
 
-                    <th>Price</th>
+                            <th>Product</th>
 
-                    <th>Quantity</th>
+                            <th>Price</th>
 
-                    <th>Total</th>
+                            <th>Qty</th>
 
-                    <th>Action</th>
+                            <th>Subtotal</th>
 
-                </tr>
+                            <th></th>
 
-            </thead>
+                        </tr>
 
-            <tbody>
+                    </thead>
 
-                <% cartItems.forEach(item => { %>
+                    <tbody>
 
-                    <tr>
+                        <% cartItems.forEach(item => { %>
 
-                        <td width="120">
+                            <tr>
 
-                            <img
-                                src="/uploads/<%= item.product.image %>"
-                                width="100"
-                                class="rounded">
+                                <td>
 
-                        </td>
+                                    <div class="d-flex align-items-center">
 
-                        <td>
+                                        <img
+                                            src="/uploads/<%= item.product.image %>"
+                                            width="90"
+                                            height="90"
+                                            class="rounded-3 me-3"
+                                            style="object-fit:cover;">
 
-                            <%= item.product.name %>
+                                        <div>
 
-                        </td>
+                                            <h5 class="mb-1">
 
-                        <td>
+                                                <%= item.product.name %>
 
-                            $<%= item.product.price %>
+                                            </h5>
 
-                        </td>
+                                        </div>
 
-                        <td>
+                                    </div>
 
-                            <a
-                                href="/cart/decrease/<%= item._id %>"
-                                class="btn btn-warning btn-sm">
+                                </td>
 
-                                −
+                                <td>
 
-                            </a>
+                                    <strong>
 
-                            <span class="mx-2">
+                                        $<%= item.product.price %>
 
-                                <%= item.quantity %>
+                                    </strong>
 
-                            </span>
+                                </td>
 
-                            <a
-                                href="/cart/increase/<%= item._id %>"
-                                class="btn btn-success btn-sm">
+                                <td>
 
-                                +
+                                    <a
+                                        href="/cart/decrease/<%= item._id %>"
+                                        class="btn btn-outline-warning btn-sm">
 
-                            </a>
+                                        −
 
-                        </td>
+                                    </a>
 
-                        <td>
+                                    <span class="mx-2 fw-bold">
 
-                            $<%= item.product.price * item.quantity %>
+                                        <%= item.quantity %>
 
-                        </td>
+                                    </span>
 
-                        <td>
+                                    <a
+                                        href="/cart/increase/<%= item._id %>"
+                                        class="btn btn-outline-success btn-sm">
 
-                            <a
-                                href="/cart/remove/<%= item._id %>"
-                                class="btn btn-danger btn-sm"
-                                onclick="return confirm('Remove this item from your cart?')">
+                                        +
 
-                                Remove
+                                    </a>
 
-                            </a>
+                                </td>
 
-                        </td>
+                                <td>
 
-                    </tr>
+                                    <strong class="text-success">
 
-                <% }) %>
+                                        $<%= item.product.price * item.quantity %>
 
-            </tbody>
+                                    </strong>
 
-        </table>
+                                </td>
 
-        <div class="text-end mt-4">
+                                <td>
 
-            <h3>
+                                    <a
+                                        href="/cart/remove/<%= item._id %>"
+                                        class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Remove this item?')">
 
-                Grand Total:
-                <span class="text-success">
+                                        🗑 Remove
 
-                    $<%= grandTotal %>
+                                    </a>
 
-                </span>
+                                </td>
 
-            </h3>
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
-        <form
-            action="/orders/checkout"
-            method="POST"
-            class="text-end mt-3">
+        <div class="card border-0 shadow rounded-4 mt-4">
 
-            <button
-                class="btn btn-primary btn-lg">
+            <div class="card-body">
 
-                Proceed to Checkout
+                <div class="d-flex justify-content-between align-items-center">
 
-            </button>
+                    <h3 class="mb-0">
 
-        </form>
+                        Grand Total
+
+                    </h3>
+
+                    <h2 class="text-success fw-bold">
+
+                        $<%= grandTotal %>
+
+                    </h2>
+
+                </div>
+
+                <form
+                    action="/orders/checkout"
+                    method="POST"
+                    class="mt-4 text-end">
+
+                    <button
+                        class="btn btn-success btn-lg">
+
+                        💳 Proceed to Checkout
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     <% } %>
 
