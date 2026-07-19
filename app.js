@@ -16,6 +16,16 @@ const productRoutes = require("./routes/productRoutes");
 
 const categoryRoutes = require("./routes/categoryRoutes");
 
+const cartRoutes = require("./routes/cartRoutes");
+
+const orderRoutes = require("./routes/orderRoutes");
+
+const profileRoutes = require("./routes/profileRoutes");
+
+const wishlistRoutes = require("./routes/wishlistRoutes");
+
+const reviewRoutes = require("./routes/reviewRoutes");
+
 const app = express();
 
 // Connect Database
@@ -47,6 +57,11 @@ app.use("/", indexRoutes);
 app.use("/auth", authRoutes);
 app.use("/products", productRoutes);
 app.use("/categories", categoryRoutes);
+app.use("/cart", cartRoutes);
+app.use("/orders", orderRoutes);
+app.use("/profile", profileRoutes);
+app.use("/wishlist", wishlistRoutes);
+app.use("/reviews", reviewRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 3000;

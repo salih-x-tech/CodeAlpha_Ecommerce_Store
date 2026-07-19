@@ -1,0 +1,66 @@
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+
+        My Wishlist ❤️
+
+    </h2>
+
+    <% if (wishlist.length === 0) { %>
+
+        <div class="alert alert-info">
+
+            Wishlist is empty.
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row">
+
+            <% wishlist.forEach(item => { %>
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100">
+
+                        <img
+                            src="/uploads/<%= item.product.image %>"
+                            class="card-img-top"
+                            style="height:250px;object-fit:cover;">
+
+                        <div class="card-body">
+
+                            <h5>
+
+                                <%= item.product.name %>
+
+                            </h5>
+
+                            <p>
+
+                                $<%= item.product.price %>
+
+                            </p>
+
+                            <a
+                                href="/products/<%= item.product._id %>"
+                                class="btn btn-primary">
+
+                                View Product
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>

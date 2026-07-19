@@ -1,0 +1,86 @@
+<div class="container mt-5">
+
+    <h1 class="mb-4">My Orders</h1>
+
+    <% if (orders.length === 0) { %>
+
+        <div class="alert alert-info">
+            You haven't placed any orders yet.
+        </div>
+
+    <% } else { %>
+
+        <% orders.forEach(order => { %>
+
+            <div class="card mb-4">
+
+                <div class="card-header d-flex justify-content-between">
+
+                    <strong>
+                        Order ID:
+                        <%= order._id %>
+                    </strong>
+
+                    <span class="badge bg-primary">
+                        <%= order.status %>
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <% order.items.forEach(item => { %>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-2">
+
+                                <img
+                                    src="/uploads/<%= item.product.image %>"
+                                    class="img-fluid rounded">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <h5>
+                                    <%= item.product.name %>
+                                </h5>
+
+                                <p>
+                                    Quantity:
+                                    <%= item.quantity %>
+                                </p>
+
+                            </div>
+
+                            <div class="col-md-4 text-end">
+
+                                <strong>
+                                    $<%= item.price * item.quantity %>
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                    <hr>
+
+                    <h4 class="text-end text-success">
+
+                        Total:
+                        $<%= order.totalAmount %>
+
+                    </h4>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } %>
+
+</div>

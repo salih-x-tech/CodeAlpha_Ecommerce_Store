@@ -24,37 +24,74 @@
                 $<%= product.price %>
             </h2>
 
+            <p class="fs-5">
+
+                ⭐ <strong><%= averageRating %></strong> / 5
+
+                (<%= reviews.length %> Reviews)
+
+            </p>
+
             <p class="lead">
                 <%= product.description %>
             </p>
 
             <p>
                 <strong>Category:</strong>
-                <%= product.category %>
+
+                <%= product.category.name %>
             </p>
 
             <p>
                 <strong>Stock:</strong>
 
-                <% if(product.stock > 0){ %>
+                <% if (product.stock > 0) { %>
+
                     <span class="text-success">
                         <%= product.stock %> Available
                     </span>
+
                 <% } else { %>
+
                     <span class="text-danger">
                         Out of Stock
                     </span>
+
                 <% } %>
+
             </p>
 
             <div class="mt-4">
 
-                <button class="btn btn-success btn-lg">
-                    🛒 Add To Cart
-                </button>
+                <a
+                    href="/wishlist/add/<%= product._id %>"
+                    class="btn btn-danger">
 
-                <a href="/products" class="btn btn-outline-secondary btn-lg ms-2">
+                    ❤️ Add to Wishlist
+
+                </a>
+
+                <form
+                    action="/cart/add/<%= product._id %>"
+                    method="POST"
+                    class="d-inline">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        🛒 Add To Cart
+
+                    </button>
+
+                </form>
+
+                <a
+                    href="/products"
+                    class="btn btn-outline-secondary">
+
                     ← Back to Products
+
                 </a>
 
             </div>
@@ -62,5 +99,136 @@
         </div>
 
     </div>
+
+    <hr class="my-5">
+
+    <h3>⭐ Write a Review</h3>
+
+    <form
+        action="/reviews/add/<%= product._id %>"
+        method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Rating
+
+            </label>
+
+            <select
+                name="rating"
+                class="form-select"
+                required>
+
+                <option value="">Choose Rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                <option value="4">⭐⭐⭐⭐ (4)</option>
+                <option value="3">⭐⭐⭐ (3)</option>
+                <option value="2">⭐⭐ (2)</option>
+                <option value="1">⭐ (1)</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Comment
+
+            </label>
+
+            <textarea
+                name="comment"
+                class="form-control"
+                rows="4"
+                required></textarea>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+
+            Submit Review
+
+        </button>
+
+    </form>
+
+    <hr class="my-5">
+
+    <h3>Customer Reviews</h3>
+
+    <% if (reviews.length === 0) { %>
+
+        <div class="alert alert-info">
+
+            No reviews yet.
+
+        </div>
+
+    <% } else { %>
+
+        <% reviews.forEach(review => { %>
+
+            <div class="card mb-3 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="mb-2">
+
+                        👤 <%= review.user.name %>
+
+                    </h5>
+
+                    <p class="mb-2">
+
+                        <strong>
+                            Rating:
+                        </strong>
+
+                        <span class="text-warning">
+
+                            <% for(let i = 1; i <= 5; i++) { %>
+
+                                <% if(i <= review.rating) { %>
+
+                                    ⭐
+
+                                <% } else { %>
+
+                                    ☆
+
+                                <% } %>
+
+                            <% } %>
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <%= review.comment %>
+
+                    </p>
+
+                    <small class="text-muted">
+
+                        Reviewed on
+                        <%= review.createdAt.toDateString() %>
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } %>
 
 </div>

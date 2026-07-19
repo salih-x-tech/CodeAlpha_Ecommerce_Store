@@ -1,85 +1,175 @@
 <div class="container mt-5">
 
-    <h1 class="text-center mb-4">Our Products</h1>
+    <h1 class="mb-4">All Products</h1>
 
-    <div class="row">
+    <!-- Search Bar -->
+    <div class="row mb-4">
 
-        <% if(products.length === 0){ %>
+        <div class="col-md-8">
 
-            <div class="col-12">
-                <h3 class="text-center">No Products Found</h3>
-            </div>
+            <form action="/products" method="GET">
 
-        <% } %>
+                <div class="input-group">
 
-        <% products.forEach(product => { %>
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search products..."
+                        value="<%= search %>">
 
-            <div class="col-md-4 mb-4">
+                    <select
+                        name="category"
+                        class="form-select">
 
-                <div class="card shadow h-100">
+                        <option value="">
+                            All Categories
+                        </option>
 
-                    <img
-                        src="/uploads/<%= product.image %>"
-                        class="card-img-top"
-                        style="height:250px;object-fit:cover;"
-                        alt="<%= product.name %>">
+                        <% categories.forEach(cat => { %>
 
-                    <div class="card-body">
+                            <option
+                                value="<%= cat._id %>"
+                                <%= category == cat._id.toString() ? "selected" : "" %>>
 
-                        <h4><%= product.name %></h4>
+                                <%= cat.name %>
 
-                        <p><%= product.description %></p>
+                            </option>
 
-                        <h5 class="text-success">
-                            $<%= product.price %>
-                        </h5>
+                        <% }) %>
 
-                        <p>
-                            <strong>Category:</strong>
-                            <%= product.category %>
-                        </p>
+                    </select>
 
-                        <p>
-                            <strong>Stock:</strong>
-                            <%= product.stock %>
-                        </p>
+                    <select
+                        name="sort"
+                        class="form-select">
 
-                    </div>
+                        <option value="">
+                            Sort By
+                        </option>
 
-                    <div class="card-footer bg-white border-0">
+                        <option
+                            value="low"
+                            <%= sort === "low" ? "selected" : "" %>>
+                            Price: Low → High
+                        </option>
 
-                        <a
-                            href="/products/<%= product._id %>"
-                            class="btn btn-dark w-100 mb-2">
-                            View Details
-                        </a>
+                        <option
+                            value="high"
+                            <%= sort === "high" ? "selected" : "" %>>
+                            Price: High → Low
+                        </option>
 
-                        <a
-                            href="/products/edit/<%= product._id %>"
-                            class="btn btn-warning w-100 mb-2">
-                            ✏️ Edit
-                        </a>
+                        <option
+                            value="new"
+                            <%= sort === "new" ? "selected" : "" %>>
+                            Newest
+                        </option>
 
-                        <form
-                            action="/products/delete/<%= product._id %>"
-                            method="POST"
-                            onsubmit="return confirm('Delete this product?')">
+                        <option
+                            value="old"
+                            <%= sort === "old" ? "selected" : "" %>>
+                            Oldest
+                        </option>
 
-                            <button
-                                class="btn btn-danger w-100">
-                                🗑 Delete
-                            </button>
+                    </select>
 
-                        </form>
+                    <button
+                        class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <% if(products.length === 0){ %>
+
+        <div class="alert alert-warning">
+            No Products Found
+        </div>
+
+    <% } else { %>
+
+        <div class="row">
+
+            <% products.forEach(product => { %>
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100 shadow">
+
+                        <img
+                            src="/uploads/<%= product.image %>"
+                            class="card-img-top"
+                            style="height:250px; object-fit:cover;"
+                            alt="<%= product.name %>">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                <%= product.name %>
+                            </h5>
+
+                            <p>
+                                <strong>Price:</strong>
+                                $<%= product.price %>
+                            </p>
+
+                            <p>
+                                <strong>Category:</strong>
+                                <%= product.category ? product.category.name : "No Category" %>
+                            </p>
+
+                            <p>
+                                <strong>Stock:</strong>
+                                <%= product.stock %>
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0">
+
+                            <a
+                                href="/products/<%= product._id %>"
+                                class="btn btn-dark w-100 mb-2">
+                                View Details
+                            </a>
+
+                            <a
+                                href="/products/edit/<%= product._id %>"
+                                class="btn btn-warning w-100 mb-2">
+                                ✏️ Edit
+                            </a>
+
+                            <form
+                                action="/products/delete/<%= product._id %>"
+                                method="POST"
+                                onsubmit="return confirm('Delete this product?')">
+
+                                <button
+                                    class="btn btn-danger w-100">
+                                    🗑 Delete
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+            <% }) %>
 
-        <% }) %>
+        </div>
 
-    </div>
+    <% } %>
 
 </div>

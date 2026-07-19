@@ -36,11 +36,26 @@
 
     <div class="mb-3">
         <label>Category</label>
-        <input
-            class="form-control"
-            type="text"
+        <select
             name="category"
+            class="form-select"
             required>
+
+            <option value="">
+                Select Category
+            </option>
+
+            <% categories.forEach(category => { %>
+
+                <option value="<%= category._id %>">
+
+                    <%= category.name %>
+
+                </option>
+
+            <% }) %>
+
+        </select>
     </div>
 
     <div class="mb-3">

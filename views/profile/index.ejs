@@ -1,0 +1,53 @@
+<div class="container mt-5">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h2 class="mb-4">
+                My Profile
+            </h2>
+
+            <p>
+                <strong>Name:</strong>
+                <%= user.name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= user.email %>
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                <%= user.role %>
+            </p>
+
+            <p>
+                <strong>Joined:</strong>
+                <%= user.createdAt.toDateString() %>
+            </p>
+
+            <hr>
+
+            <a
+                href="/profile/edit"
+                class="btn btn-warning">
+
+                Edit Profile
+
+            </a>
+
+            <a
+                href="/profile/change-password"
+                class="btn btn-danger ms-2">
+
+                Change Password
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

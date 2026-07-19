@@ -1,8 +1,20 @@
 const Product = require("../models/Product");
-
+const Review = require("../models/Review");
+const Category = require("../models/Category");
 // Show Add Product Page
-const showAddProduct = (req, res) => {
-    res.render("admin/addProduct");
+const showAddProduct = async (req, res) => {
+    try {
+
+        const categories = await Category.find();
+
+        res.render("admin/addProduct", {
+            categories,
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).send("Server Error");
+    }
 };
 
 // Save Product
@@ -38,11 +50,48 @@ const addProduct = async (req, res) => {
 // Show All Products
 const showProducts = async (req, res) => {
     try {
-        const products = await Product.find();
+
+        const search = req.query.search || "";
+
+        const category = req.query.category || "";
+
+        const sort = req.query.sort || "";
+
+        const filter = {
+            name: {
+                $regex: search,
+                $options: "i",
+            },
+        };
+
+        if (category) {
+            filter.category = category;
+        }
+
+        let query = Product.find(filter).populate("category");
+
+        if (sort === "low") {
+            query = query.sort({ price: 1 });
+        } else if (sort === "high") {
+            query = query.sort({ price: -1 });
+        } else if (sort === "new") {
+            query = query.sort({ createdAt: -1 });
+        } else if (sort === "old") {
+            query = query.sort({ createdAt: 1 });
+        }
+
+        const products = await query;
+
+        const categories = await Category.find();
 
         res.render("products/index", {
             products,
+            search,
+            category,
+            categories,
+            sort,
         });
+
     } catch (error) {
         console.log(error);
         res.status(500).send("Server Error");
@@ -51,21 +100,61 @@ const showProducts = async (req, res) => {
 
 // Product Details
 const showProductDetails = async (req, res) => {
+
     try {
-        const product = await Product.findById(req.params.id);
+
+        const product = await Product
+            .findById(req.params.id)
+            .populate("category");
 
         if (!product) {
+
             return res.status(404).send("Product not found");
+
+        }
+
+        const reviews = await Review
+            .find({
+                product: product._id,
+            })
+            .populate("user", "name")
+            .sort({
+                createdAt: -1,
+            });
+
+        let averageRating = 0;
+
+        if (reviews.length > 0) {
+
+            const total = reviews.reduce((sum, review) => {
+
+                return sum + review.rating;
+
+            }, 0);
+
+            averageRating = (total / reviews.length).toFixed(1);
+
         }
 
         res.render("products/details", {
+
             product,
+
+            reviews,
+
+            averageRating,
+
         });
-    } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
-    }
-};
+
+            } catch (error) {
+
+                console.log(error);
+
+                res.status(500).send("Server Error");
+
+            }
+
+        };
 
 // Show Edit Product Page
 const showEditProduct = async (req, res) => {
