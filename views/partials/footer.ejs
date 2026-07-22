@@ -1,12 +1,181 @@
-<footer class="bg-dark text-white mt-5">
+<footer class="site-footer bg-dark text-light">
 
-    <div class="container text-center py-4">
+    <div class="container">
 
-        <h5>CodeAlpha Ecommerce Store</h5>
+        <div class="row gy-4">
 
-        <p class="mb-0">
-            Built with ❤️ using Node.js, Express.js & MongoDB
-        </p>
+
+            <!-- Brand -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <h4 class="fw-bold mb-3">
+
+                    🛒 CodeAlpha Store
+
+                </h4>
+
+                <p class="text-secondary">
+
+                    Your simple and reliable online shopping destination.
+                    Discover quality products and enjoy a smooth shopping experience.
+
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold mb-3">
+
+                    Quick Links
+
+                </h5>
+
+                <ul class="list-unstyled footer-links">
+
+                    <li>
+                        <a href="/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/products">
+                            Products
+                        </a>
+                    </li>
+
+                    <% if (session && session.user) { %>
+
+                        <li>
+                            <a href="/orders">
+                                My Orders
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/profile">
+                                Profile
+                            </a>
+                        </li>
+
+                    <% } %>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Customer -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="fw-bold mb-3">
+
+                    Customer
+
+                </h5>
+
+                <ul class="list-unstyled footer-links">
+
+                    <li>
+                        <a href="/cart">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/wishlist">
+                            Wishlist
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/auth/login">
+                            Login
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/auth/register">
+                            Create Account
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Social -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="fw-bold mb-3">
+
+                    Follow Us
+
+                </h5>
+
+                <p class="text-secondary">
+
+                    Stay connected with us.
+
+                </p>
+
+                <div class="footer-social">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                    <a href="#" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Divider -->
+
+        <hr class="footer-divider">
+
+
+        <!-- Bottom -->
+
+        <div class="footer-bottom">
+
+            <p class="mb-0">
+
+                © <%= new Date().getFullYear() %>
+                CodeAlpha Ecommerce.
+                All rights reserved.
+
+            </p>
+
+            <p class="mb-0 text-secondary">
+
+                Built with Node.js, Express.js, MongoDB & EJS.
+
+            </p>
+
+        </div>
 
     </div>
 

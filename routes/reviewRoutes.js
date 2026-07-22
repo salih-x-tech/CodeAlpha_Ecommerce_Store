@@ -8,6 +8,12 @@ const {
     addReview,
 } = require("../controllers/reviewController");
 
-router.post("/add/:id", isLoggedIn, addReview);
+
+router.post(
+    "/add/:id",
+    isLoggedIn,
+    addReview
+);
+
 
 module.exports = router;

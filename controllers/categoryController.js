@@ -1,47 +1,69 @@
 const Category = require("../models/Category");
 
 // Show Categories
-const showCategories = async (req, res) => {
+const showCategories = async (req, res, next) => {
+
     try {
+
         const categories = await Category.find();
 
         res.render("admin/categories", {
             categories,
         });
+
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
+
 };
 
 // Show Add Category Page
-const showAddCategory = (req, res) => {
-    res.render("admin/addCategory");
+const showAddCategory = (req, res, next) => {
+
+    try {
+
+        res.render("admin/addCategory");
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
 };
 
 // Save Category
-const addCategory = async (req, res) => {
+const addCategory = async (req, res, next) => {
+
     try {
+
         await Category.create({
             name: req.body.name,
         });
 
         res.redirect("/categories");
+
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
+
 };
 
 // Show Edit Category Page
-const showEditCategory = async (req, res) => {
+const showEditCategory = async (req, res, next) => {
 
     try {
 
         const category = await Category.findById(req.params.id);
 
         if (!category) {
-            return res.status(404).send("Category not found");
+
+            return res.status(404).render("errors/404");
+
         }
 
         res.render("admin/editCategory", {
@@ -50,42 +72,51 @@ const showEditCategory = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
 // Update Category
-const updateCategory = async (req, res) => {
+const updateCategory = async (req, res, next) => {
 
     try {
 
-        await Category.findByIdAndUpdate(
-            req.params.id,
-            {
-                name: req.body.name,
-            }
-        );
+        const category = await Category.findById(req.params.id);
+
+        if (!category) {
+
+            return res.status(404).render("errors/404");
+
+        }
+
+        category.name = req.body.name;
+
+        await category.save();
 
         res.redirect("/categories");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
 // Delete Category
-const deleteCategory = async (req, res) => {
+const deleteCategory = async (req, res, next) => {
 
     try {
+
+        const category = await Category.findById(req.params.id);
+
+        if (!category) {
+
+            return res.status(404).render("errors/404");
+
+        }
 
         await Category.findByIdAndDelete(req.params.id);
 
@@ -93,9 +124,7 @@ const deleteCategory = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 

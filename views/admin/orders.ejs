@@ -16,6 +16,7 @@
 
     </div>
 
+
     <div class="card shadow">
 
         <div class="card-body">
@@ -27,14 +28,19 @@
                     <tr>
 
                         <th>Customer</th>
+
                         <th>Email</th>
+
                         <th>Total</th>
+
                         <th>Status</th>
+
                         <th>Date</th>
 
                     </tr>
 
                 </thead>
+
 
                 <tbody>
 
@@ -42,23 +48,39 @@
 
                         <tr>
 
-                            <td>
 
-                                <%= order.user ? order.user.name : "Deleted User" %>
-
-                            </td>
+                            <!-- Customer -->
 
                             <td>
 
-                                <%= order.user ? order.user.email : "-" %>
+                                <%= order.user
+                                    ? order.user.name
+                                    : "Deleted User" %>
 
                             </td>
+
+
+                            <!-- Email -->
 
                             <td>
 
-                                $<%= order.totalPrice %>
+                                <%= order.user
+                                    ? order.user.email
+                                    : "-" %>
 
                             </td>
+
+
+                            <!-- Total -->
+
+                            <td>
+
+                                $<%= order.totalAmount || 0 %>
+
+                            </td>
+
+
+                            <!-- Status -->
 
                             <td>
 
@@ -71,29 +93,39 @@
                                         class="form-select form-select-sm"
                                         onchange="this.form.submit()">
 
+
                                         <option
                                             value="Pending"
-                                            <%= order.status === "Pending" ? "selected" : "" %>>
+                                            <%= order.status === "Pending"
+                                                ? "selected"
+                                                : "" %>>
 
                                             Pending
 
                                         </option>
 
+
                                         <option
                                             value="Shipped"
-                                            <%= order.status === "Shipped" ? "selected" : "" %>>
+                                            <%= order.status === "Shipped"
+                                                ? "selected"
+                                                : "" %>>
 
                                             Shipped
 
                                         </option>
 
+
                                         <option
                                             value="Delivered"
-                                            <%= order.status === "Delivered" ? "selected" : "" %>>
+                                            <%= order.status === "Delivered"
+                                                ? "selected"
+                                                : "" %>>
 
                                             Delivered
 
                                         </option>
+
 
                                     </select>
 
@@ -101,15 +133,41 @@
 
                             </td>
 
+
+                            <!-- Date -->
+
                             <td>
 
-                                <%= order.createdAt.toDateString() %>
+                                <%= order.createdAt
+                                    ? order.createdAt.toDateString()
+                                    : "-" %>
+
+                            </td>
+
+
+                        </tr>
+
+                    <% }) %>
+
+
+                    <!-- No Orders -->
+
+                    <% if (orders.length === 0) { %>
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="text-center text-muted py-4">
+
+                                No orders found.
 
                             </td>
 
                         </tr>
 
-                    <% }) %>
+                    <% } %>
+
 
                 </tbody>
 

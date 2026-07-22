@@ -3,8 +3,11 @@ const Product = require("../models/Product");
 const Category = require("../models/Category");
 const Order = require("../models/Order");
 const Review = require("../models/Review");
+const Cart = require("../models/Cart");
+const Wishlist = require("../models/Wishlist");
 
-const showDashboard = async (req, res) => {
+// Admin Dashboard
+const showDashboard = async (req, res, next) => {
 
     try {
 
@@ -24,37 +27,31 @@ const showDashboard = async (req, res) => {
 
         orders.forEach(order => {
 
-            totalRevenue += order.totalPrice;
+            totalRevenue += order.totalAmount || 0;
 
         });
 
         res.render("admin/dashboard", {
 
             totalUsers,
-
             totalProducts,
-
             totalCategories,
-
             totalOrders,
-
             totalReviews,
-
             totalRevenue,
 
         });
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const showUsers = async (req, res) => {
+// Show All Users
+const showUsers = async (req, res, next) => {
 
     try {
 
@@ -68,15 +65,14 @@ const showUsers = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const deleteUser = async (req, res) => {
+// Delete User
+const deleteUser = async (req, res, next) => {
 
     try {
 
@@ -86,26 +82,48 @@ const deleteUser = async (req, res) => {
 
         }
 
+        const user = await User.findById(req.params.id);
+
+        if (!user) {
+
+            return res.status(404).render("errors/404");
+
+        }
+
+        // Remove user's cart items
+        await Cart.deleteMany({
+            user: req.params.id,
+        });
+
+        // Remove user's wishlist items
+        await Wishlist.deleteMany({
+            user: req.params.id,
+        });
+
+        // Remove user's reviews
+        await Review.deleteMany({
+            user: req.params.id,
+        });
+
+        // Delete user
         await User.findByIdAndDelete(req.params.id);
 
         res.redirect("/admin/users");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const showOrders = async (req, res) => {
+// Show Orders
+const showOrders = async (req, res, next) => {
 
     try {
 
-        const orders = await Order
-            .find()
+        const orders = await Order.find()
             .populate("user", "name email")
             .sort({
                 createdAt: -1,
@@ -117,43 +135,45 @@ const showOrders = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const updateOrderStatus = async (req, res) => {
+// Update Order Status
+const updateOrderStatus = async (req, res, next) => {
 
     try {
 
-        await Order.findByIdAndUpdate(
-            req.params.id,
-            {
-                status: req.body.status,
-            }
-        );
+        const order = await Order.findById(req.params.id);
+
+        if (!order) {
+
+            return res.status(404).render("errors/404");
+
+        }
+
+        order.status = req.body.status;
+
+        await order.save();
 
         res.redirect("/admin/orders");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const showProducts = async (req, res) => {
+// Show Products
+const showProducts = async (req, res, next) => {
 
     try {
 
-        const products = await Product
-            .find()
+        const products = await Product.find()
             .populate("category")
             .sort({
                 createdAt: -1,
@@ -165,9 +185,7 @@ const showProducts = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 

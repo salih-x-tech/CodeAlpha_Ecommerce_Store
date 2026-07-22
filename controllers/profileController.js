@@ -1,12 +1,27 @@
 const User = require("../models/User");
-
 const bcrypt = require("bcryptjs");
 
-const showProfile = async (req, res) => {
+
+// ===============================
+// Show Profile
+// ===============================
+
+const showProfile = async (req, res, next) => {
 
     try {
 
-        const user = await User.findById(req.session.user.id);
+        const user = await User.findById(
+            req.session.user.id
+        );
+
+        // User no longer exists
+        if (!user) {
+
+            return res.status(404).send(
+                "User not found"
+            );
+
+        }
 
         res.render("profile/index", {
             user,
@@ -14,19 +29,33 @@ const showProfile = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const showEditProfile = async (req, res) => {
+
+// ===============================
+// Show Edit Profile
+// ===============================
+
+const showEditProfile = async (req, res, next) => {
 
     try {
 
-        const user = await User.findById(req.session.user.id);
+        const user = await User.findById(
+            req.session.user.id
+        );
+
+        // User no longer exists
+        if (!user) {
+
+            return res.status(404).send(
+                "User not found"
+            );
+
+        }
 
         res.render("profile/edit", {
             user,
@@ -34,48 +63,82 @@ const showEditProfile = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const updateProfile = async (req, res) => {
+
+// ===============================
+// Update Profile
+// ===============================
+
+const updateProfile = async (req, res, next) => {
 
     try {
 
         const { name } = req.body;
 
-        await User.findByIdAndUpdate(
-            req.session.user.id,
-            {
-                name,
-            }
+        // Check name
+        if (!name || name.trim() === "") {
+
+            return res.status(400).send(
+                "Name cannot be empty."
+            );
+
+        }
+
+        const user = await User.findById(
+            req.session.user.id
         );
 
-        req.session.user.name = name;
+        // User no longer exists
+        if (!user) {
+
+            return res.status(404).send(
+                "User not found"
+            );
+
+        }
+
+        // Update name
+        user.name = name.trim();
+
+        await user.save();
+
+        // Update session
+        req.session.user.name = user.name;
 
         res.redirect("/profile");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
+
+// ===============================
+// Show Change Password Page
+// ===============================
+
 const showChangePassword = (req, res) => {
 
-    res.render("profile/change-password");
+    res.render(
+        "profile/change-password"
+    );
 
 };
 
-const changePassword = async (req, res) => {
+
+// ===============================
+// Change Password
+// ===============================
+
+const changePassword = async (req, res, next) => {
 
     try {
 
@@ -85,8 +148,59 @@ const changePassword = async (req, res) => {
             confirmPassword,
         } = req.body;
 
-        const user = await User.findById(req.session.user.id);
 
+        // Check required fields
+        if (
+            !currentPassword ||
+            !newPassword ||
+            !confirmPassword
+        ) {
+
+            return res.status(400).send(
+                "All password fields are required."
+            );
+
+        }
+
+
+        // Check password length
+        if (newPassword.length < 6) {
+
+            return res.status(400).send(
+                "New password must be at least 6 characters."
+            );
+
+        }
+
+
+        // Check new password confirmation
+        if (
+            newPassword !== confirmPassword
+        ) {
+
+            return res.status(400).send(
+                "Passwords do not match."
+            );
+
+        }
+
+
+        // Find logged-in user
+        const user = await User.findById(
+            req.session.user.id
+        );
+
+        // User no longer exists
+        if (!user) {
+
+            return res.status(404).send(
+                "User not found"
+            );
+
+        }
+
+
+        // Check current password
         const isMatch = await bcrypt.compare(
             currentPassword,
             user.password
@@ -94,41 +208,70 @@ const changePassword = async (req, res) => {
 
         if (!isMatch) {
 
-            return res.send("Current password is incorrect.");
+            return res.status(400).send(
+                "Current password is incorrect."
+            );
 
         }
 
-        if (newPassword !== confirmPassword) {
 
-            return res.send("Passwords do not match.");
+        // Prevent using same password
+        const isSamePassword =
+            await bcrypt.compare(
+                newPassword,
+                user.password
+            );
+
+        if (isSamePassword) {
+
+            return res.status(400).send(
+                "New password must be different from your current password."
+            );
 
         }
 
-        const hashedPassword = await bcrypt.hash(
-            newPassword,
-            10
-        );
 
-        user.password = hashedPassword;
+        // Hash new password
+        const hashedPassword =
+            await bcrypt.hash(
+                newPassword,
+                10
+            );
+
+
+        // Save new password
+        user.password =
+            hashedPassword;
 
         await user.save();
 
+
+        // Redirect to profile
         res.redirect("/profile");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
+
+// ===============================
+// Export Controllers
+// ===============================
+
 module.exports = {
+
     showProfile,
+
     showEditProfile,
+
     updateProfile,
+
     showChangePassword,
+
     changePassword,
+
 };

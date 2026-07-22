@@ -28,6 +28,8 @@ const reviewRoutes = require("./routes/reviewRoutes");
 
 const adminRoutes = require("./routes/adminRoutes");
 
+const errorHandler = require("./middleware/errorHandler");
+
 const app = express();
 
 // Connect Database
@@ -74,6 +76,18 @@ app.use("/profile", profileRoutes);
 app.use("/wishlist", wishlistRoutes);
 app.use("/reviews", reviewRoutes);
 app.use("/admin", adminRoutes);
+
+
+// 404 Page
+app.use((req, res) => {
+
+    res.status(404).render("errors/404");
+
+});
+
+
+// Global Error Handler
+app.use(errorHandler);
 
 // Start Server
 const PORT = process.env.PORT || 3000;

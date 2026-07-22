@@ -1,8 +1,11 @@
 const Product = require("../models/Product");
 const Review = require("../models/Review");
 const Category = require("../models/Category");
+const Cart = require("../models/Cart");
+const Wishlist = require("../models/Wishlist");
+
 // Show Add Product Page
-const showAddProduct = async (req, res) => {
+const showAddProduct = async (req, res, next) => {
     try {
 
         const categories = await Category.find();
@@ -12,14 +15,16 @@ const showAddProduct = async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
 };
 
 // Save Product
-const addProduct = async (req, res) => {
+const addProduct = async (req, res, next) => {
     try {
+
         console.log("BODY:", req.body);
         console.log("FILE:", req.file);
 
@@ -41,20 +46,20 @@ const addProduct = async (req, res) => {
         await product.save();
 
         res.redirect("/admin/products");
+
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
 };
 
 // Show All Products
-const showProducts = async (req, res) => {
+const showProducts = async (req, res, next) => {
     try {
 
         const search = req.query.search || "";
-
         const category = req.query.category || "";
-
         const sort = req.query.sort || "";
 
         const filter = {
@@ -81,7 +86,6 @@ const showProducts = async (req, res) => {
         }
 
         const products = await query;
-
         const categories = await Category.find();
 
         res.render("products/index", {
@@ -93,13 +97,14 @@ const showProducts = async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
 };
 
 // Product Details
-const showProductDetails = async (req, res) => {
+const showProductDetails = async (req, res, next) => {
 
     try {
 
@@ -108,9 +113,7 @@ const showProductDetails = async (req, res) => {
             .populate("category");
 
         if (!product) {
-
-            return res.status(404).send("Product not found");
-
+            return res.status(404).render("errors/404");
         }
 
         const reviews = await Review
@@ -137,35 +140,29 @@ const showProductDetails = async (req, res) => {
         }
 
         res.render("products/details", {
-
             product,
-
             reviews,
-
             averageRating,
-
         });
 
-            } catch (error) {
+    } catch (error) {
 
-                console.log(error);
+        next(error);
 
-                res.status(500).send("Server Error");
+    }
 
-            }
-
-        };
+};
 
 // Show Edit Product Page
-const showEditProduct = async (req, res) => {
+const showEditProduct = async (req, res, next) => {
+
     try {
 
         const product = await Product.findById(req.params.id);
-
         const categories = await Category.find();
 
         if (!product) {
-            return res.status(404).send("Product not found");
+            return res.status(404).render("errors/404");
         }
 
         res.render("admin/editProduct", {
@@ -174,14 +171,16 @@ const showEditProduct = async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
+
 };
 
-
 // Update Product
-const updateProduct = async (req, res) => {
+const updateProduct = async (req, res, next) => {
+
     try {
 
         const { name, description, price, category, stock } = req.body;
@@ -189,7 +188,7 @@ const updateProduct = async (req, res) => {
         const product = await Product.findById(req.params.id);
 
         if (!product) {
-            return res.status(404).send("Product not found");
+            return res.status(404).render("errors/404");
         }
 
         product.name = name;
@@ -207,13 +206,16 @@ const updateProduct = async (req, res) => {
         res.redirect("/admin/products");
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
+
 };
 
 // Delete Product
-const deleteProduct = async (req, res) => {
+const deleteProduct = async (req, res, next) => {
+
     try {
 
         const product = await Product.findById(req.params.id);
@@ -222,14 +224,28 @@ const deleteProduct = async (req, res) => {
             return res.status(404).send("Product not found");
         }
 
+        await Cart.deleteMany({
+            product: req.params.id,
+        });
+
+        await Wishlist.deleteMany({
+            product: req.params.id,
+        });
+
+        await Review.deleteMany({
+            product: req.params.id,
+        });
+
         await Product.findByIdAndDelete(req.params.id);
 
-        res.redirect("/admin/products");
+        res.redirect("/products");
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
+
 };
 
 module.exports = {

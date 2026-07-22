@@ -9,7 +9,7 @@
             </h1>
 
             <p class="text-muted">
-                Save your favorite products for later.
+                Save your favourite products for later.
             </p>
 
         </div>
@@ -24,7 +24,7 @@
 
     </div>
 
-    <% if (wishlist.length === 0) { %>
+    <% if(wishlist.length === 0){ %>
 
         <div class="card border-0 shadow rounded-4 text-center p-5">
 
@@ -64,7 +64,7 @@
 
                         <img
                             src="/uploads/<%= item.product.image %>"
-                            class="card-img-top rounded-top-4"
+                            class="card-img-top"
                             style="height:260px; object-fit:cover;"
                             alt="<%= item.product.name %>">
 
@@ -76,7 +76,7 @@
 
                             </h4>
 
-                            <h5 class="text-success mb-3">
+                            <h5 class="text-success">
 
                                 $<%= item.product.price %>
 
@@ -108,7 +108,7 @@
                                 <a
                                     href="/wishlist/remove/<%= item._id %>"
                                     class="btn btn-outline-danger w-100"
-                                    onclick="return confirm('Remove this product from your wishlist?')">
+                                    onclick="return confirm('Remove this product from wishlist?')">
 
                                     🗑 Remove
 

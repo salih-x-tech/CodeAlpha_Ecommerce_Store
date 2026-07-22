@@ -1,8 +1,7 @@
 const Cart = require("../models/Cart");
 
-const Product = require("../models/Product");
 // Show Cart
-const showCart = async (req, res) => {
+const showCart = async (req, res, next) => {
 
     try {
 
@@ -10,36 +9,39 @@ const showCart = async (req, res) => {
             user: req.session.user.id,
         }).populate("product");
 
+        // Remove invalid cart items
+        const validCartItems = cartItems.filter(item => item.product);
+
         let grandTotal = 0;
 
-        cartItems.forEach(item => {
+        validCartItems.forEach(item => {
+
             grandTotal += item.product.price * item.quantity;
+
         });
 
         res.render("cart/index", {
-            cartItems,
+            cartItems: validCartItems,
             grandTotal,
         });
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
+
 // Add To Cart
-const addToCart = async (req, res) => {
+const addToCart = async (req, res, next) => {
 
     try {
 
         const productId = req.params.id;
 
         const userId = req.session.user.id;
-        console.log("Session User:", req.session.user);
 
         const existingItem = await Cart.findOne({
             user: userId,
@@ -66,19 +68,28 @@ const addToCart = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const increaseQuantity = async (req, res) => {
+
+// Increase Quantity
+const increaseQuantity = async (req, res, next) => {
 
     try {
 
-        const cart = await Cart.findById(req.params.id);
+        const cart = await Cart.findOne({
+            _id: req.params.id,
+            user: req.session.user.id,
+        });
+
+        if (!cart) {
+
+            return res.status(404).send("Cart item not found");
+
+        }
 
         cart.quantity += 1;
 
@@ -88,19 +99,28 @@ const increaseQuantity = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const decreaseQuantity = async (req, res) => {
+
+// Decrease Quantity
+const decreaseQuantity = async (req, res, next) => {
 
     try {
 
-        const cart = await Cart.findById(req.params.id);
+        const cart = await Cart.findOne({
+            _id: req.params.id,
+            user: req.session.user.id,
+        });
+
+        if (!cart) {
+
+            return res.status(404).send("Cart item not found");
+
+        }
 
         if (cart.quantity > 1) {
 
@@ -114,31 +134,39 @@ const decreaseQuantity = async (req, res) => {
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
 
-const removeItem = async (req, res) => {
+
+// Remove Item
+const removeItem = async (req, res, next) => {
 
     try {
 
-        await Cart.findByIdAndDelete(req.params.id);
+        const cart = await Cart.findOneAndDelete({
+            _id: req.params.id,
+            user: req.session.user.id,
+        });
+
+        if (!cart) {
+
+            return res.status(404).send("Cart item not found");
+
+        }
 
         res.redirect("/cart");
 
     } catch (error) {
 
-        console.log(error);
-
-        res.status(500).send("Server Error");
+        next(error);
 
     }
 
 };
+
 
 module.exports = {
     showCart,

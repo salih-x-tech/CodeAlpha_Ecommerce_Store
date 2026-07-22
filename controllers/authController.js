@@ -1,23 +1,49 @@
 const User = require("../models/User");
 const bcrypt = require("bcrypt");
+const { validationResult } = require("express-validator");
 
 const showRegister = (req, res) => {
-    res.render("auth/register");
+    res.render("auth/register", {
+        errors: [],
+        old: {},
+    });
 };
 
 const showLogin = (req, res) => {
-    res.render("auth/login");
+    res.render("auth/login", {
+        errors: [],
+        old: {},
+    });
 };
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res, next) => {
     try {
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+
+            return res.render("auth/register", {
+                errors: errors.array(),
+                old: req.body,
+            });
+
+        }
+
         const { name, email, password } = req.body;
 
         // Check if user already exists
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
-            return res.send("Email already registered.");
+            return res.render("auth/register", {
+                errors: [
+                    {
+                        msg: "Email already registered.",
+                    },
+                ],
+                old: req.body,
+            });
         }
 
         // Hash password
@@ -32,22 +58,43 @@ const registerUser = async (req, res) => {
 
         await user.save();
 
-        res.send("Registration Successful!");
+        res.redirect("/auth/login");
+
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
 };
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
     try {
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+
+            return res.render("auth/login", {
+                errors: errors.array(),
+                old: req.body,
+            });
+
+        }
+
         const { email, password } = req.body;
 
         // Find user
         const user = await User.findOne({ email });
 
         if (!user) {
-            return res.send("Invalid Email or Password");
+            return res.render("auth/login", {
+                errors: [
+                    {
+                        msg: "Invalid Email or Password",
+                    },
+                ],
+                old: req.body,
+            });
         }
 
         // Compare password
@@ -68,8 +115,9 @@ const loginUser = async (req, res) => {
         res.redirect("/auth/dashboard");
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send("Server Error");
+
+        next(error);
+
     }
 };
 
@@ -79,14 +127,18 @@ const dashboard = (req, res) => {
     });
 };
 
-const logoutUser = (req, res) => {
+const logoutUser = (req, res, next) => {
+
     req.session.destroy((err) => {
+
         if (err) {
-            return res.send("Error while logging out.");
+            return next(err);
         }
 
         res.redirect("/auth/login");
+
     });
+
 };
 
 module.exports = {

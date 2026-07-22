@@ -1,19 +1,1279 @@
-body{
+/* ========================================
+   GLOBAL
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background: #f8f9fa;
+
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+    color: #212529;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    flex: 1;
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    margin-right: 5px;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #0d6efd !important;
+    transform: translateY(-1px);
+}
+
+.navbar .nav-link i {
+    margin-right: 4px;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dropdown-menu {
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 8px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+    border-radius: 8px;
+
+    padding: 10px 12px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.dropdown-item:hover {
+    transform: translateX(3px);
+}
+
+.navbar .btn {
+    border-radius: 9px;
+}
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 10px;
+    }
+
+    .navbar .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 5px !important;
+    }
+
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   CARDS
+======================================== */
+
+.card {
+    border: none;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+
+/* ========================================
+   CARD IMAGES
+======================================== */
+
+.card img {
+    transition:
+        transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ========================================
+   PRODUCT IMAGES
+======================================== */
+
+.img-fluid {
+    border-radius: 18px;
+}
+
+.product-image {
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+}
+
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+
+    padding: 10px 14px;
+
+    box-shadow: none !important;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+
+    box-shadow:
+        0 0 0 3px rgba(13, 110, 253, 0.12) !important;
+}
+
+
+/* ========================================
+   TABLES
+======================================== */
+
+.table {
+    vertical-align: middle;
+}
+
+.table-responsive {
+    border-radius: 15px;
+}
+
+
+/* ========================================
+   BADGES
+======================================== */
+
+.badge {
+    border-radius: 50px;
+
+    padding: 7px 13px;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   ALERTS
+======================================== */
+
+.alert {
+    border: none;
+
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.site-footer {
+    margin-top: 60px;
+
+    padding: 60px 0 25px;
+
+    background: #212529 !important;
+}
+
+.site-footer h4,
+.site-footer h5 {
+    color: #ffffff;
+}
+
+.site-footer p {
+    line-height: 1.7;
+}
+
+
+/* Footer Links */
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #adb5bd;
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+
+    padding-left: 5px;
+}
+
+
+/* Social Icons */
+
+.footer-social {
+    display: flex;
+
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #343a40;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-social a:hover {
+    background: #0d6efd;
+
+    transform: translateY(-4px);
+}
+
+
+/* Divider */
+
+.footer-divider {
+    margin: 40px 0 20px;
+
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* Bottom */
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    color: #adb5bd;
+
+    font-size: 14px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .site-footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}
+
+
+/* ========================================
+   SHADOW
+======================================== */
+
+.shadow {
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.10) !important;
+}
+
+
+/* ========================================
+   ROUNDED
+======================================== */
+
+.rounded {
+    border-radius: 14px !important;
+}
+
+
+/* ========================================
+   PAGE TITLES
+======================================== */
+
+.page-title {
+    font-weight: 700;
+
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   EMPTY STATES
+======================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    font-size: 60px;
+
+    color: #6c757d;
+
+    margin-bottom: 20px;
+}
+
+/* =================================
+   HOME PAGE
+================================= */
+
+.min-vh-75{
+    min-height:75vh;
+}
+
+/* Hero */
+
+.hero-section{
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(13,110,253,.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f4f7fb
+        );
+}
+
+.hero-badge{
+    display:inline-block;
+    padding:10px 18px;
+    background:rgba(13,110,253,.1);
+    color:#0d6efd;
+    border-radius:50px;
+    font-weight:600;
+    font-size:14px;
+}
+
+.hero-title{
+    font-size:clamp(2.8rem, 6vw, 5rem);
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-2px;
+}
+
+.hero-title span{
+    color:#0d6efd;
+}
+
+.hero-text{
+    max-width:550px;
+    font-size:18px;
+    line-height:1.7;
+    color:#6c757d;
+}
+
+.hero-buttons .btn{
+    padding:12px 25px;
+}
+
+/* Hero Image */
+
+.hero-image-wrapper{
+    position:relative;
+    padding:20px;
+}
+
+.hero-image{
+    width:100%;
+    max-height:550px;
+    object-fit:cover;
+    border-radius:30px;
+    position:relative;
+    z-index:2;
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+    transition:.5s ease;
+}
+
+.hero-image:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+.hero-glow{
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:#0d6efd;
+    opacity:.15;
+    filter:blur(70px);
+    right:0;
+    top:0;
+}
+
+/* Section Label */
+
+.section-label{
+    color:#0d6efd;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+/* Features */
+
+.features-section{
+    background:#ffffff;
+}
+
+.feature-card{
+    padding:40px 30px;
+    background:#ffffff;
+    border-radius:20px;
+    text-align:center;
+    border:1px solid #eeeeee;
+    transition:.35s ease;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.1);
+    border-color:transparent;
+}
+
+.feature-icon{
+    width:70px;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    background:#f1f5ff;
+    border-radius:20px;
+    font-size:32px;
+}
+
+/* CTA */
+
+.shopping-cta{
+    padding:60px;
+    border-radius:25px;
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #1f2937
+        );
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.shopping-cta .btn{
+    padding:13px 28px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:3rem;
+        letter-spacing:-1px;
+    }
+
+    .hero-text{
+        font-size:16px;
+    }
+
+    .hero-buttons{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .hero-buttons .btn{
+        width:100%;
+        margin-right:0 !important;
+    }
+
+    .shopping-cta{
+        padding:35px 25px;
+        text-align:center;
+    }
+
+}
+
+/* =================================
+   PRODUCTS PAGE
+================================= */
+
+.products-page{
     background:#f8f9fa;
+    min-height:100vh;
 }
 
-.card{
-    transition:.3s;
+
+/* ================================
+   PRODUCTS HEADER
+================================ */
+
+.products-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.card:hover{
+
+/* ================================
+   FILTER CARD
+================================ */
+
+.filter-card{
+    background:#ffffff;
+    padding:25px;
+    border-radius:20px;
+    border:1px solid #eeeeee;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.filter-card .form-control,
+.filter-card .form-select{
+    height:48px;
+    border:1px solid #dee2e6;
+}
+
+.filter-card .btn{
+    height:48px;
+}
+
+
+/* Search Input */
+
+.search-input{
+    position:relative;
+}
+
+.search-input span{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:2;
+}
+
+.search-input input{
+    padding-left:45px;
+}
+
+
+/* ================================
+   PRODUCT CARD
+================================ */
+
+.product-card{
+    background:#ffffff;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #eeeeee;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+    transition:all .35s ease;
+}
+
+.product-card:hover{
     transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
 }
 
-.navbar-brand{
-    font-size:24px;
+
+/* ================================
+   PRODUCT IMAGE
+================================ */
+
+.product-image-wrapper{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+    background:#f1f3f5;
 }
 
-footer{
-    margin-top:80px;
+.product-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+}
+
+.product-card:hover .product-image{
+    transform:scale(1.07);
+}
+
+
+/* ================================
+   STOCK BADGES
+================================ */
+
+.stock-badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    padding:7px 14px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:600;
+    backdrop-filter:blur(8px);
+}
+
+.in-stock{
+    background:rgba(25,135,84,.9);
+    color:#ffffff;
+}
+
+.out-stock{
+    background:rgba(220,53,69,.9);
+    color:#ffffff;
+}
+
+
+/* ================================
+   PRODUCT CONTENT
+================================ */
+
+.product-content{
+    padding:25px;
+}
+
+.product-category{
+    color:#0d6efd;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.product-name{
+    margin-top:10px;
+    font-weight:700;
+    min-height:50px;
+}
+
+.product-price{
+    font-size:25px;
+    font-weight:800;
+    color:#198754;
+    margin-top:15px;
+}
+
+.product-stock{
+    color:#6c757d;
+    font-size:14px;
+    margin-top:8px;
+}
+
+
+/* ================================
+   PRODUCT ACTIONS
+================================ */
+
+.product-actions{
+    margin-top:20px;
+}
+
+.product-actions .btn{
+    border-radius:10px;
+}
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-products{
+    background:#ffffff;
+    padding:70px 30px;
+    text-align:center;
+    border-radius:25px;
+    border:1px solid #eeeeee;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.empty-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width:768px){
+
+    .products-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .filter-card{
+        padding:20px;
+    }
+
+    .product-image-wrapper{
+        height:240px;
+    }
+
+}
+
+/* =================================
+   Product Details Page
+================================= */
+
+.product-detail-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.product-detail-image {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.product-detail-image-wrapper:hover .product-detail-image {
+    transform: scale(1.04);
+}
+
+.product-stock-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Product Details Buttons */
+
+.product-detail-image-wrapper + div .btn {
+    min-width: 150px;
+}
+
+
+/* Review Cards */
+
+.card .text-warning {
+    letter-spacing: 2px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .product-detail-image {
+        height: 350px;
+    }
+
+    .display-4 {
+        font-size: 2.2rem;
+    }
+
+    .display-6 {
+        font-size: 2rem;
+    }
+
+}
+
+/* =========================================
+   AUTHENTICATION PAGES
+   Login & Register
+========================================= */
+
+/* Auth Page Background */
+.auth-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 15px;
+}
+
+/* Auth Card */
+.auth-page .card {
+    width: 100%;
+    max-width: 480px;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+}
+
+.auth-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+}
+
+/* Auth Card Body */
+.auth-page .card-body {
+    padding: 40px !important;
+}
+
+/* Auth Heading */
+.auth-page h1 {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    color: #212529;
+}
+
+/* Auth Subtitle */
+.auth-page .text-muted {
+    color: #6c757d !important;
+}
+
+/* Form Labels */
+.auth-page .form-label {
+    color: #343a40;
+    margin-bottom: 8px;
+}
+
+/* Form Inputs */
+.auth-page .form-control {
+    height: 50px;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus */
+.auth-page .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1) !important;
+    transform: translateY(-1px);
+}
+
+/* Register Password Hint */
+.auth-page small.text-muted {
+    display: block;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+/* Auth Buttons */
+.auth-page .btn {
+    height: 50px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Login Button */
+.auth-page .btn-primary {
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2);
+}
+
+.auth-page .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(13, 110, 253, 0.3);
+}
+
+/* Register Button */
+.auth-page .btn-success {
+    box-shadow: 0 8px 20px rgba(25, 135, 84, 0.2);
+}
+
+.auth-page .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(25, 135, 84, 0.3);
+}
+
+/* Error Alert */
+.auth-page .alert-danger {
+    border: none;
+    border-radius: 12px;
+    background: #fff1f1;
+    color: #842029;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+}
+
+.auth-page .alert-danger ul {
+    padding-left: 20px;
+}
+
+.auth-page .alert-danger li {
+    margin-bottom: 4px;
+}
+
+/* Auth Links */
+.auth-page a {
+    color: #0d6efd;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.auth-page a:hover {
+    color: #084298;
+    text-decoration: underline;
+}
+
+/* =========================================
+   AUTH RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 576px) {
+
+    .auth-page {
+        padding: 35px 15px;
+    }
+
+    .auth-page .card-body {
+        padding: 30px 22px !important;
+    }
+
+    .auth-page h1 {
+        font-size: 27px;
+    }
+
+    .auth-page .card {
+        border-radius: 18px;
+    }
+
+}
+
+
+/* ========================================
+   DASHBOARD PAGE
+======================================== */
+
+.dashboard-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   DASHBOARD HEADER
+======================================== */
+
+.dashboard-header {
+    background: linear-gradient(
+        135deg,
+        #0d6efd,
+        #6610f2
+    );
+    color: white;
+    border-radius: 24px;
+    padding: 45px;
+    margin-bottom: 40px;
+    box-shadow: 0 15px 35px rgba(13, 110, 253, 0.25);
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 650px;
+}
+
+/* ========================================
+   DASHBOARD CARDS
+======================================== */
+
+.dashboard-card {
+    height: 100%;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 20px !important;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-10px);
+}
+
+.dashboard-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background: #f1f5ff;
+}
+
+.dashboard-card h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    min-height: 48px;
+}
+
+/* ========================================
+   DASHBOARD BUTTONS
+======================================== */
+
+.dashboard-card .btn {
+    min-width: 130px;
+    margin-top: 10px;
+}
+
+/* ========================================
+   ACCOUNT INFORMATION
+======================================== */
+
+.account-card {
+    margin-top: 45px;
+    border-radius: 22px !important;
+    overflow: hidden;
+}
+
+.account-card .card-header {
+    background: transparent;
+    border-bottom: 1px solid #eee;
+    padding: 25px 30px;
+}
+
+.account-card .card-body {
+    padding: 30px;
+}
+
+.account-info-item {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    height: 100%;
+}
+
+.account-info-item h6 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d;
+}
+
+.account-info-item p {
+    margin-bottom: 0;
+    font-size: 17px;
+}
+
+/* ========================================
+   DASHBOARD CTA
+======================================== */
+
+.dashboard-cta {
+    margin-top: 45px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 22px;
+    background: #212529;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-cta h3 {
+    font-weight: 700;
+}
+
+.dashboard-cta p {
+    color: #adb5bd;
+    max-width: 600px;
+    margin: 10px auto 25px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-card {
+        padding: 25px 15px;
+    }
+
+    .account-card .card-body {
+        padding: 20px;
+    }
+
+    .account-info-item {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-cta {
+        padding: 30px 20px;
+    }
+
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    .card {
+        border-radius: 14px;
+    }
+
 }

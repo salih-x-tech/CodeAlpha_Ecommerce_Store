@@ -1,9 +1,317 @@
-<h1>Dashboard</h1>
+<div class="dashboard-page">
 
-<hr>
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
 
-<h3>Welcome <%= user.name %></h3>
+        <div>
+            <span class="dashboard-welcome-badge">
+                👋 Welcome Back
+            </span>
 
-<p><strong>Email:</strong> <%= user.email %></p>
+            <h1>
+                Hello, <span><%= user.name %></span>!
+            </h1>
 
-<p><strong>Role:</strong> <%= user.role %></p>
+            <p>
+                Manage your shopping activity and account
+                from your personal dashboard.
+            </p>
+        </div>
+
+        <div class="dashboard-profile-mini">
+
+            <div class="profile-avatar">
+                <%= user.name.charAt(0).toUpperCase() %>
+            </div>
+
+            <div>
+                <strong>
+                    <%= user.name %>
+                </strong>
+
+                <small>
+                    <%= user.email %>
+                </small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Quick Actions -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <p>
+                    Everything you need, right at your fingertips.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Products -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card product-card">
+
+                    <div class="dashboard-icon">
+                        🛍️
+                    </div>
+
+                    <h4>
+                        Products
+                    </h4>
+
+                    <p>
+                        Explore our latest products and discover
+                        something you love.
+                    </p>
+
+                    <a
+                        href="/products"
+                        class="dashboard-btn btn-primary">
+
+                        Browse Products
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Wishlist -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card wishlist-card">
+
+                    <div class="dashboard-icon">
+                        ❤️
+                    </div>
+
+                    <h4>
+                        Wishlist
+                    </h4>
+
+                    <p>
+                        Keep your favorite products saved
+                        for later.
+                    </p>
+
+                    <a
+                        href="/wishlist"
+                        class="dashboard-btn btn-danger">
+
+                        View Wishlist
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cart -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card cart-card">
+
+                    <div class="dashboard-icon">
+                        🛒
+                    </div>
+
+                    <h4>
+                        Shopping Cart
+                    </h4>
+
+                    <p>
+                        Review your selected items and
+                        continue to checkout.
+                    </p>
+
+                    <a
+                        href="/cart"
+                        class="dashboard-btn btn-success">
+
+                        View Cart
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Orders -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card orders-card">
+
+                    <div class="dashboard-icon">
+                        📦
+                    </div>
+
+                    <h4>
+                        My Orders
+                    </h4>
+
+                    <p>
+                        Track and manage your previous
+                        purchases.
+                    </p>
+
+                    <a
+                        href="/orders"
+                        class="dashboard-btn btn-warning">
+
+                        View Orders
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Account Overview -->
+    <section class="account-card">
+
+        <div class="account-header">
+
+            <div>
+
+                <span class="account-label">
+                    ACCOUNT OVERVIEW
+                </span>
+
+                <h2>
+                    Your Account
+                </h2>
+
+            </div>
+
+            <a
+                href="/profile"
+                class="btn btn-outline-primary">
+
+                Manage Profile
+
+            </a>
+
+        </div>
+
+
+        <div class="account-details">
+
+            <div class="account-item">
+
+                <div class="account-item-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <small>
+                        Full Name
+                    </small>
+
+                    <strong>
+                        <%= user.name %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-item">
+
+                <div class="account-item-icon">
+                    📧
+                </div>
+
+                <div>
+
+                    <small>
+                        Email Address
+                    </small>
+
+                    <strong>
+                        <%= user.email %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-item">
+
+                <div class="account-item-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <small>
+                        Account Role
+                    </small>
+
+                    <strong class="text-capitalize">
+                        <%= user.role %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bottom CTA -->
+    <section class="dashboard-cta">
+
+        <div>
+
+            <h2>
+                Ready to discover something new?
+            </h2>
+
+            <p>
+                Explore our collection and find products
+                you'll love.
+            </p>
+
+        </div>
+
+        <a
+            href="/products"
+            class="btn btn-light btn-lg">
+
+            Start Shopping →
+
+        </a>
+
+    </section>
+
+</div>

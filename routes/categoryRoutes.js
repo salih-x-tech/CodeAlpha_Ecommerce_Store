@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const { isLoggedIn } = require("../middleware/authMiddleware");
+const { isAdmin } = require("../middleware/adminMiddleware");
 
 const {
     showCategories,
@@ -13,16 +14,35 @@ const {
     deleteCategory,
 } = require("../controllers/categoryController");
 
-router.get("/", isLoggedIn, showCategories);
+// Show Categories
+router.get(
+    "/",
+    isLoggedIn,
+    isAdmin,
+    showCategories
+);
 
-router.get("/add", isLoggedIn, showAddCategory);
+// Add Category Page
+router.get(
+    "/add",
+    isLoggedIn,
+    isAdmin,
+    showAddCategory
+);
 
-router.post("/add", isLoggedIn, addCategory);
+// Save Category
+router.post(
+    "/add",
+    isLoggedIn,
+    isAdmin,
+    addCategory
+);
 
-// Show Edit Category
+// Show Edit Category Page
 router.get(
     "/edit/:id",
     isLoggedIn,
+    isAdmin,
     showEditCategory
 );
 
@@ -30,6 +50,7 @@ router.get(
 router.post(
     "/edit/:id",
     isLoggedIn,
+    isAdmin,
     updateCategory
 );
 
@@ -37,6 +58,7 @@ router.post(
 router.post(
     "/delete/:id",
     isLoggedIn,
+    isAdmin,
     deleteCategory
 );
 

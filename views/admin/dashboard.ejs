@@ -1,33 +1,47 @@
-<div class="container mt-5">
+<div class="container py-5">
 
-    <h1 class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
 
-        📊 Admin Dashboard
+        <div>
 
-    </h1>
+            <h1 class="fw-bold">
+
+                📊 Admin Dashboard
+
+            </h1>
+
+            <p class="text-muted">
+
+                Monitor and manage your e-commerce store.
+
+            </p>
+
+        </div>
+
+        <a
+            href="/products/add"
+            class="btn btn-primary">
+
+            ➕ Add New Product
+
+        </a>
+
+    </div>
 
     <div class="row g-4">
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        👥
-                    </h2>
+                    <div class="display-4 mb-3">👥</div>
 
-                    <h3>
+                    <h2 class="fw-bold"><%= totalUsers %></h2>
 
-                        <%= totalUsers %>
-
-                    </h3>
-
-                    <p>
-
-                        Total Users
-
+                    <p class="text-muted mb-0">
+                        Registered Users
                     </p>
 
                 </div>
@@ -36,26 +50,18 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        📦
-                    </h2>
+                    <div class="display-4 mb-3">📦</div>
 
-                    <h3>
+                    <h2 class="fw-bold"><%= totalProducts %></h2>
 
-                        <%= totalProducts %>
-
-                    </h3>
-
-                    <p>
-
-                        Total Products
-
+                    <p class="text-muted mb-0">
+                        Products
                     </p>
 
                 </div>
@@ -64,26 +70,18 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        🛍️
-                    </h2>
+                    <div class="display-4 mb-3">🗂️</div>
 
-                    <h3>
+                    <h2 class="fw-bold"><%= totalCategories %></h2>
 
-                        <%= totalCategories %>
-
-                    </h3>
-
-                    <p>
-
-                        Total Categories
-
+                    <p class="text-muted mb-0">
+                        Categories
                     </p>
 
                 </div>
@@ -92,26 +90,18 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        📑
-                    </h2>
+                    <div class="display-4 mb-3">🛍️</div>
 
-                    <h3>
+                    <h2 class="fw-bold"><%= totalOrders %></h2>
 
-                        <%= totalOrders %>
-
-                    </h3>
-
-                    <p>
-
-                        Total Orders
-
+                    <p class="text-muted mb-0">
+                        Orders
                     </p>
 
                 </div>
@@ -120,26 +110,18 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        ⭐
-                    </h2>
+                    <div class="display-4 mb-3">⭐</div>
 
-                    <h3>
+                    <h2 class="fw-bold"><%= totalReviews %></h2>
 
-                        <%= totalReviews %>
-
-                    </h3>
-
-                    <p>
-
-                        Total Reviews
-
+                    <p class="text-muted mb-0">
+                        Reviews
                     </p>
 
                 </div>
@@ -148,26 +130,22 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-lg-4 col-md-6">
 
-            <div class="card text-center shadow">
+            <div class="card border-0 shadow rounded-4 text-center h-100">
 
                 <div class="card-body">
 
-                    <h2>
-                        💰
-                    </h2>
+                    <div class="display-4 mb-3">💰</div>
 
-                    <h3>
+                    <h2 class="fw-bold text-success">
 
                         $<%= totalRevenue %>
 
-                    </h3>
+                    </h2>
 
-                    <p>
-
-                        Total Revenue
-
+                    <p class="text-muted mb-0">
+                        Revenue
                     </p>
 
                 </div>
@@ -178,35 +156,61 @@
 
     </div>
 
+    <div class="card border-0 shadow rounded-4 mt-5">
+
+        <div class="card-body">
+
+            <h3 class="fw-bold mb-4">
+
+                ⚡ Quick Actions
+
+            </h3>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a
+                    href="/admin/users"
+                    class="btn btn-primary">
+
+                    👥 Manage Users
+
+                </a>
+
+                <a
+                    href="/admin/orders"
+                    class="btn btn-success">
+
+                    📦 Manage Orders
+
+                </a>
+
+                <a
+                    href="/products"
+                    class="btn btn-dark">
+
+                    🛒 View Products
+
+                </a>
+
+                <a
+                    href="/categories"
+                    class="btn btn-warning">
+
+                    🗂️ Categories
+
+                </a>
+
+                <a
+                    href="/products/add"
+                    class="btn btn-info text-white">
+
+                    ➕ Add Product
+
+                </a>
+
             </div>
 
-    </div>
-
-    <hr class="my-5">
-
-        <a
-            href="/admin/users"
-            class="btn btn-primary">
-
-            👥 Manage Users
-
-        </a>
-
-        <a
-            href="/admin/orders"
-            class="btn btn-success ms-2">
-
-            📦 Manage Orders
-
-        </a>
-
-        <a
-            href="/admin/products"
-            class="btn btn-dark ms-2">
-
-            📦 Manage Products
-
-        </a>
+        </div>
 
     </div>
 

@@ -1,121 +1,230 @@
-<div class="container py-5">
+<div class="home-page">
 
-    <!-- Hero Section -->
-    <div class="row align-items-center py-5">
+```
+<!-- =========================
+     HERO SECTION
+========================== -->
 
-        <div class="col-lg-6">
+<section class="hero-section">
 
-            <span class="badge bg-primary mb-3 px-3 py-2">
-                🚀 Modern E-Commerce Platform
-            </span>
+    <div class="container">
 
-            <h1 class="display-3 fw-bold mb-3">
-                Shop Smarter with
-                <span class="text-primary">
-                    CodeAlpha Store
+        <div class="row align-items-center min-vh-75 py-5">
+
+            <!-- Hero Content -->
+
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    🚀 Modern E-Commerce Experience
                 </span>
-            </h1>
 
-            <p class="lead text-muted mb-4">
-                Discover premium products with secure shopping,
-                fast delivery, and an amazing user experience.
-            </p>
+                <h1 class="hero-title mt-4">
 
-            <a
-                href="/products"
-                class="btn btn-primary btn-lg me-3">
+                    Shop Smarter.
+                    <span>Live Better.</span>
 
-                🛍 Shop Now
+                </h1>
 
-            </a>
+                <p class="hero-text mt-4">
 
-            <% if (!session || !session.user) { %>
+                    Discover quality products, enjoy secure shopping,
+                    and experience a simple and reliable way to shop online
+                    with CodeAlpha Store.
 
-                <a
-                    href="/auth/register"
-                    class="btn btn-outline-dark btn-lg">
+                </p>
 
-                    Create Account
+                <div class="hero-buttons mt-4">
 
-                </a>
+                    <a
+                        href="/products"
+                        class="btn btn-primary btn-lg me-2">
 
-            <% } %>
+                        🛍️ Shop Now
 
-        </div>
+                    </a>
 
-        <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                    <% if (!session || !session.user) { %>
 
-            <img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"
-                class="img-fluid rounded-4 shadow-lg"
-                alt="Shopping">
+                        <a
+                            href="/auth/register"
+                            class="btn btn-outline-dark btn-lg">
+
+                            Create Account
+
+                        </a>
+
+                    <% } %>
+
+                </div>
+
+                <!-- Trust Indicators -->
+
+                <div class="row mt-5">
+
+                    <div class="col-4">
+
+                        <h4 class="fw-bold mb-0">
+                            100+
+                        </h4>
+
+                        <small class="text-muted">
+                            Products
+                        </small>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h4 class="fw-bold mb-0">
+                            24/7
+                        </h4>
+
+                        <small class="text-muted">
+                            Support
+                        </small>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h4 class="fw-bold mb-0">
+                            100%
+                        </h4>
+
+                        <small class="text-muted">
+                            Secure
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero Image -->
+
+            <div class="col-lg-6 mt-5 mt-lg-0">
+
+                <div class="hero-image-wrapper">
+
+                    <div class="hero-glow"></div>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000"
+                        class="hero-image"
+                        alt="Premium shopping products">
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
-    <!-- Features -->
+</section>
 
-    <div class="row text-center mt-5">
 
-        <div class="col-md-4 mb-4">
+<!-- =========================
+     FEATURES SECTION
+========================== -->
 
-            <div class="card border-0 shadow h-100">
+<section class="features-section py-5">
 
-                <div class="card-body p-4">
+    <div class="container">
 
-                    <h1>🚚</h1>
+        <div class="text-center mb-5">
 
-                    <h4 class="mt-3">
+            <span class="section-label">
+                WHY CHOOSE US
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Everything You Need for Better Shopping
+            </h2>
+
+            <p class="text-muted">
+                We make online shopping simple, secure, and enjoyable.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Feature 1 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card h-100">
+
+                    <div class="feature-icon">
+                        🚚
+                    </div>
+
+                    <h4 class="mt-4">
                         Fast Delivery
                     </h4>
 
                     <p class="text-muted">
-                        Quick and reliable delivery to your doorstep.
+
+                        Get your favorite products delivered quickly
+                        and reliably right to your doorstep.
+
                     </p>
 
                 </div>
 
             </div>
 
-        </div>
 
-        <div class="col-md-4 mb-4">
+            <!-- Feature 2 -->
 
-            <div class="card border-0 shadow h-100">
+            <div class="col-md-4">
 
-                <div class="card-body p-4">
+                <div class="feature-card h-100">
 
-                    <h1>🔒</h1>
+                    <div class="feature-icon">
+                        🔒
+                    </div>
 
-                    <h4 class="mt-3">
+                    <h4 class="mt-4">
                         Secure Shopping
                     </h4>
 
                     <p class="text-muted">
-                        Safe payments and secure authentication.
+
+                        Your account and shopping experience are protected
+                        with secure authentication and reliable technology.
+
                     </p>
 
                 </div>
 
             </div>
 
-        </div>
 
-        <div class="col-md-4 mb-4">
+            <!-- Feature 3 -->
 
-            <div class="card border-0 shadow h-100">
+            <div class="col-md-4">
 
-                <div class="card-body p-4">
+                <div class="feature-card h-100">
 
-                    <h1>⭐</h1>
+                    <div class="feature-icon">
+                        ⭐
+                    </div>
 
-                    <h4 class="mt-3">
-                        Premium Quality
+                    <h4 class="mt-4">
+                        Quality Products
                     </h4>
 
                     <p class="text-muted">
-                        Carefully selected products at competitive prices.
+
+                        Explore carefully selected products designed
+                        to deliver great value and quality.
+
                     </p>
 
                 </div>
@@ -126,30 +235,55 @@
 
     </div>
 
-    <!-- CTA -->
+</section>
 
-    <div class="bg-dark text-white rounded-4 p-5 mt-5 text-center shadow">
 
-        <h2 class="fw-bold">
+<!-- =========================
+     SHOPPING CTA
+========================== -->
 
-            Ready to Start Shopping?
+<section class="container py-5">
 
-        </h2>
+    <div class="shopping-cta">
 
-        <p class="lead mt-3">
+        <div class="row align-items-center">
 
-            Browse our latest collection and enjoy a smooth shopping experience.
+            <div class="col-lg-8">
 
-        </p>
+                <span class="badge bg-primary mb-3">
+                    🛍️ Start Shopping Today
+                </span>
 
-        <a
-            href="/products"
-            class="btn btn-light btn-lg mt-2">
+                <h2 class="fw-bold text-white">
+                    Find Something You'll Love
+                </h2>
 
-            Explore Products
+                <p class="text-white-50 mb-0">
 
-        </a>
+                    Browse our collection and discover products
+                    that match your style and needs.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                <a
+                    href="/products"
+                    class="btn btn-light btn-lg">
+
+                    Explore Products →
+                    
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
+
+</section>
+```
 
 </div>

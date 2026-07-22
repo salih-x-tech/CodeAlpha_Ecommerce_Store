@@ -9,8 +9,18 @@ const {
     showOrders,
 } = require("../controllers/orderController");
 
-router.get("/", isLoggedIn, showOrders);
+// View My Orders
+router.get(
+    "/",
+    isLoggedIn,
+    showOrders
+);
 
-router.post("/checkout", isLoggedIn, checkout);
+// Checkout / Create Order
+router.post(
+    "/checkout",
+    isLoggedIn,
+    checkout
+);
 
 module.exports = router;

@@ -2,7 +2,9 @@ const express = require("express");
 
 const router = express.Router();
 
-const { isLoggedIn } = require("../middleware/authMiddleware");
+const {
+    isLoggedIn,
+} = require("../middleware/authMiddleware");
 
 const {
     showProfile,
@@ -12,14 +14,45 @@ const {
     changePassword,
 } = require("../controllers/profileController");
 
-router.get("/", isLoggedIn, showProfile);
 
-router.get("/edit", isLoggedIn, showEditProfile);
+// View Profile
+router.get(
+    "/",
+    isLoggedIn,
+    showProfile
+);
 
-router.post("/edit", isLoggedIn, updateProfile);
 
-router.get("/change-password", isLoggedIn, showChangePassword);
+// Edit Profile Page
+router.get(
+    "/edit",
+    isLoggedIn,
+    showEditProfile
+);
 
-router.post("/change-password", isLoggedIn, changePassword);
+
+// Update Profile
+router.post(
+    "/edit",
+    isLoggedIn,
+    updateProfile
+);
+
+
+// Change Password Page
+router.get(
+    "/change-password",
+    isLoggedIn,
+    showChangePassword
+);
+
+
+// Change Password
+router.post(
+    "/change-password",
+    isLoggedIn,
+    changePassword
+);
+
 
 module.exports = router;
