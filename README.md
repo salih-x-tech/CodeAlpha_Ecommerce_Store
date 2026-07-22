@@ -163,7 +163,6 @@ CodeAlpha_Ecommerce_Store/
 ├── package.json
 ├── package-lock.json
 └── README.md
-
 ## 🚀 Installation & Setup
 
 Follow these steps to run the project locally.
@@ -172,7 +171,55 @@ Follow these steps to run the project locally.
 
 ```bash
 git clone https://github.com/salih-x-tech/CodeAlpha_Ecommerce_Store.git
+```
 
+### 2. Navigate to the Project Directory
+
+```bash
+cd CodeAlpha_Ecommerce_Store
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory:
+
+```env
+PORT=3000
+
+MONGODB_URI=your_mongodb_connection_string
+
+SESSION_SECRET=your_session_secret
+```
+
+Replace the values with your own configuration.
+
+> ⚠️ Never commit your `.env` file to GitHub. Make sure `.env` is included in `.gitignore`.
+
+### 5. Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will run at:
+
+```text
+http://localhost:3000
+```
+
+### 6. Start the Production Server
+
+```bash
+npm start
+```
+
+---
 
 ## 📸 Screenshots
 
@@ -238,6 +285,8 @@ git clone https://github.com/salih-x-tech/CodeAlpha_Ecommerce_Store.git
 
 ![Admin Orders](public/screenshots/admin-orders.png)
 
+---
+
 ## 🔄 Application Workflow
 
 ### 👤 Customer Workflow
@@ -263,6 +312,8 @@ git clone https://github.com/salih-x-tech/CodeAlpha_Ecommerce_Store.git
 6. Admin views and manages customer orders.
 7. Admin accesses protected administrative features through role-based authorization.
 
+---
+
 ## 🔒 Security & Validation
 
 The application includes several security and validation measures to improve reliability and protect user data.
@@ -280,6 +331,8 @@ The application includes several security and validation measures to improve rel
 - 🖼️ Multer is used to handle product image uploads.
 - 🔄 Related cart, wishlist, and review data is cleaned up when products are deleted.
 
+---
+
 ## 🚀 Future Improvements
 
 The project can be further enhanced with the following features:
@@ -296,6 +349,8 @@ The project can be further enhanced with the following features:
 - 🌐 Deployment to a cloud hosting platform
 - 📊 Advanced admin analytics and sales reports
 - 🔔 Real-time notifications
+
+---
 
 ## 👨‍💻 Author
 
