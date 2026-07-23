@@ -163,6 +163,8 @@ CodeAlpha_Ecommerce_Store/
 ├── package.json
 ├── package-lock.json
 └── README.md
+
+
 ## 🚀 Installation & Setup
 
 Follow these steps to run the project locally.
