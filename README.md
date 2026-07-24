@@ -6,6 +6,10 @@ CodeAlpha Ecommerce Store provides a complete online shopping experience with us
 
 > 🚀 Developed as part of my full-stack web development journey and CodeAlpha project work.
 
+## 🚀 Live Demo
+
+🌐 [Visit the Live Website](https://codealphaecommercestore-production-d574.up.railway.app)
+
 ## 📸 Project Preview
 
 ![Home Page](public/screenshots/home.png)
