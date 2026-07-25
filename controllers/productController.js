@@ -40,7 +40,7 @@ const addProduct = async (req, res, next) => {
             price,
             category,
             stock,
-            image: req.file.filename,
+            image: req.file.path,
         });
 
         await product.save();
@@ -198,7 +198,7 @@ const updateProduct = async (req, res, next) => {
         product.stock = stock;
 
         if (req.file) {
-            product.image = req.file.filename;
+            product.image = req.file.path;
         }
 
         await product.save();
